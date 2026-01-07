@@ -10,13 +10,18 @@ This is Wojtek's cv:
 Frontend Developer (cloud services)
 
 REALTECH AG
-05/2022 - present
-􏰁 Implementing new features & fixing bugs in the client side of the CMDB cloud product
-(Angular, Kendo UIJ
-􏰁 Writing automated tests (TestCafe􏰀
-􏰁 Designing & implementing dark-mode version
-UX Designer & Frontend Developer
+As of 03/2025
+Smart Change Integration Team
+• Implementing new features & fixing bugs in the integration app (integration of SAP Smart Transport with Jira Cloud/Datacenter, ServiceNow, Dot4 [node js, Lit, Jira Forge, ServiceNow Developer, Azure]
+• Writing automated tests [TestCafe]
 
+05/2022 - 02/2025
+Smart ITSM Team
+• Implementing new features & fixing bugs in the client side of the CMDB cloud product [Angular, Kendo UI]
+• Writing automated tests [TestCafe]
+• Designing & implementing dark-mode version
+
+UX Designer & Frontend Developer
 Q4U: Experience Design Studio
 06/2021 - 12/202􏰂
 􏰁 Preparing designs of web sites (Figma􏰀
@@ -49,7 +54,6 @@ The Complete Cyber Security Course: Anonymous Browsing (Mar 2024)
 Learn C# Programming (In Ten Easy Steps) (Jul 2023)
 Website Hacking / Penetration Testing (Jul 2023)
 Complete Ethical Hacking Bootcamp 2023: Zero to Mastery (Dec 2022)
-
 
 On the site, Wojtek has implemented the weather forecast for user's location. When user clicks 'get weather' button, their will be asked for a localisation permission, then
 a request to the weatherize app baclend will be made and the current weather conditions will be displayed. The additional step with the button is implemented in order not to ask 
