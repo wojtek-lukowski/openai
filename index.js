@@ -4,6 +4,7 @@ import * as dotenv from 'dotenv';
 import { initNews } from "./news.js"
 import { sendQuery, processQuery, addData } from './openai.js';
 import { getWeather } from './weather.js';
+import { saveOobData } from './oob.js';
 
 const app = express();
 app.use(express.json());
@@ -43,7 +44,8 @@ app.post('/query', async (req, res) => {
 
 app.get('/news', async (req, res) => {
    const clientIP = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
-  //  const clientIP = '87.178.45.172'; //germany
+    const clientUserAgent = req.headers['user-agent']
+   //  const clientIP = '87.178.45.172'; //germany
   //  const clientIP = '185.61.158.61'; //uk
    try {
      const news = await initNews(clientIP);
@@ -64,6 +66,18 @@ app.get('/weather', async (req, res) => {
       res.status(500).send('An error occurred');
   }
 });
+
+app.get('/oob', (req, res) => {
+  const clientIP = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
+  const clientUserAgent = req.headers['user-agent'];
+  const queryParams = req.query;
+  saveOobData(clientIP, clientUserAgent, queryParams);
+  res.send('');
+})
+
+app.get('/', (req, res) => {
+  res.send('Portfolio server is running');
+})
 
 const port = process.env.PORT || 8080;
 app.listen(port, '0.0.0.0', () => {
