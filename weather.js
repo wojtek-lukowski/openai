@@ -37,8 +37,7 @@ export const getWeatherForCity = async (city) => {
       temperature: (response.data.main.temp - 273.15).toFixed(1),
       feelsLike: (response.data.main.feels_like - 273.15).toFixed(1),
       sky: response.data.weather[0].main,
-      humidity: response.data.main.humidity,
-      seaLevel: response.data.main.sea_level * 0.3048,
+      humidity: response.data.main.humidity
     }
     return weatherData;
   } catch (error) {
