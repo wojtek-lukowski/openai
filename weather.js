@@ -23,6 +23,29 @@ export const getWeather = async (lat, lon) => {
   }
 }
 
+export const getWeatherForCity = async (city) => {
+  try {
+    const response = await axios.get("https://api.openweathermap.org/data/2.5/weather", {
+      params: {
+        q: city,
+        appid: process.env.OPEN_WEATHER_API_KEY
+      }
+    })
+    const weatherData = {
+      city: response.data.name,
+      country: response.data.sys.country,
+      temperature: (response.data.main.temp - 273.15).toFixed(1),
+      feelsLike: (response.data.main.feels_like - 273.15).toFixed(1),
+      sky: response.data.weather[0].main,
+      humidity: response.data.main.humidity,
+      seaLevel: response.data.main.sea_level * 0.3048,
+    }
+    return weatherData;
+  } catch (error) {
+      return null;
+  }
+}
+
 const saveWeather = async (lat, lon, weatherData) => {
     try {
       await db.collection('weather').add({

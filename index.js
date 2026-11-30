@@ -3,7 +3,7 @@ import cors from 'cors';
 import * as dotenv from 'dotenv';
 import { initNews } from "./news.js"
 import { sendQuery, processQuery, addData } from './openai.js';
-import { getWeather } from './weather.js';
+import { getWeather, getWeatherForCity } from './weather.js';
 import { saveOobData } from './oob.js';
 
 const app = express();
@@ -60,6 +60,17 @@ app.get('/weather', async (req, res) => {
   const lon = req.query.lng; 
   try {
     const weatherData = await getWeather(lat, lon);
+    res.send(weatherData);
+  } catch (error) {
+      console.error(error);
+      res.status(500).send('An error occurred');
+  }
+});
+
+app.get('/city', async (req, res) => {
+  const city = req.query.city;
+  try {
+    const weatherData = await getWeatherForCity(city);
     res.send(weatherData);
   } catch (error) {
       console.error(error);
