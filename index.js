@@ -79,10 +79,11 @@ app.get('/city', async (req, res) => {
 });
 
 app.get('/oob', (req, res) => {
+  const headers = req.headers;
   const clientIP = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
   const clientUserAgent = req.headers['user-agent'];
   const queryParams = req.query;
-  saveOobData(clientIP, clientUserAgent, queryParams);
+  saveOobData(clientIP, clientUserAgent, queryParams, headers);
   res.send('');
 })
 
