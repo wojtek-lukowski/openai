@@ -16,7 +16,7 @@ export const saveOob = async (ip, ipData) => {
     }
 };
 
-export const saveOobData = async (clientIP, clientUserAgent, queryParams, headers) => {
+export const saveOobData = async (clientIP, queryParams, headers) => {
   let ipData = {};
       if (clientIP) {
         ipData = await getClientCountry(clientIP);
@@ -25,7 +25,6 @@ export const saveOobData = async (clientIP, clientUserAgent, queryParams, header
       await db.collection('oob').add({
         headers: headers || "",
         query: queryParams || "",
-        agent: clientUserAgent || "",
         ip: clientIP || "", 
         country: ipData.country || "", 
         countryCode: ipData.countryCode || "",  
