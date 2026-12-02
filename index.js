@@ -3,7 +3,7 @@ import cors from 'cors';
 import * as dotenv from 'dotenv';
 import { initNews } from "./news.js"
 import { sendQuery, processQuery, addData } from './openai.js';
-import { getWeather, getWeatherForCity as getWeatherForFlipper } from './weather.js';
+import { getWeather, getWeatherForFlipper } from './weather.js';
 import { saveOobData } from './oob.js';
 
 const app = express();
