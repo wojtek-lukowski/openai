@@ -39,7 +39,7 @@ export const getWeatherForFlipper = async (city) => {
       sky: response.data.weather[0].main,
       humidity: response.data.main.humidity
     }
-    const weather = `${weatherData.city}, ${weatherData.country}\nTemperature: ${weatherData.temperature} C°\nFeels Like: ${weatherData.feelsLike} C°\nSky: ${weatherData.sky}\nHumidity: ${weatherData.humidity}%`;
+    const weather = `${weatherData.city}, ${weatherData.country}\nTemperature: ${weatherData.temperature} C\nFeels Like: ${weatherData.feelsLike} C\nSky: ${weatherData.sky}\nHumidity: ${weatherData.humidity}%`;
     return weather;
   } catch (error) {
       return null;
