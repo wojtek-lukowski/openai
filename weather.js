@@ -23,7 +23,7 @@ export const getWeather = async (lat, lon) => {
   }
 }
 
-export const getWeatherForCity = async (city) => {
+export const getWeatherForFlipper = async (city) => {
   try {
     const response = await axios.get("https://api.openweathermap.org/data/2.5/weather", {
       params: {
@@ -39,7 +39,8 @@ export const getWeatherForCity = async (city) => {
       sky: response.data.weather[0].main,
       humidity: response.data.main.humidity
     }
-    return weatherData;
+    const weather = `City: ${weatherData.city}, ${weatherData.country}\nTemperature: ${weatherData.temperature} C°\nFeels Like: ${weatherData.feelsLike} C°\nSky: ${weatherData.sky}\nHumidity: ${weatherData.humidity}%`;
+    return weather;
   } catch (error) {
       return null;
   }
