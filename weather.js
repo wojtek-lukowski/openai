@@ -32,7 +32,7 @@ export const getWeatherForFlipper = async (city) => {
       }
     })
     const weatherData = {
-      city: response.data.name,
+      city: response.data.name.replace("ń", "n"),
       country: response.data.sys.country,
       temperature: (response.data.main.temp - 273.15).toFixed(1),
       feelsLike: (response.data.main.feels_like - 273.15).toFixed(1),
