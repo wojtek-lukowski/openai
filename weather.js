@@ -32,20 +32,22 @@ export const getWeatherForFlipper = async (city) => {
       }
     })
     const weatherData = {
-      city: response.data.name.replace("ń", "n"),
+      city: toAscii(response.data.name),
       country: response.data.sys.country,
       temperature: (response.data.main.temp - 273.15).toFixed(1),
       feelsLike: (response.data.main.feels_like - 273.15).toFixed(1),
       sky: response.data.weather[0].main,
       humidity: response.data.main.humidity
     }
-    // const weather = `${weatherData.city}, ${weatherDa÷ta.country}\nTemperature: ${weatherData.temperature} C\nFeels Like: ${weatherData.feelsLike} C\nSky: ${weatherData.sky}\nHumidity: ${weatherData.humidity}%`;
     const weather = `${weatherData.city}, ${weatherData.country}; Temp: ${weatherData.temperature} C; Feel: ${weatherData.feelsLike} C; Sky: ${weatherData.sky}; Humidity: ${weatherData.humidity}%`;
-    // const weather = [weatherData.city, weatherData.country, weatherData.temperature, weatherData.feelsLike, weatherData.sky, weatherData.humidity];
     return weather;
   } catch (error) {
       return null;
   }
+}
+
+const toAscii = (str) => {
+  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
 const saveWeather = async (lat, lon, weatherData) => {
